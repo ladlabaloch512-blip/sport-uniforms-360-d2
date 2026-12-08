@@ -15,17 +15,24 @@ h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:700}
 .mainnav a{display:flex;align-items:center;min-height:48px;padding:8px 11px;color:#dbe7f5;text-decoration:none;font-weight:600}
 .mainnav a:hover{color:#fff;background:#131c29}
 .cta-head{margin-left:10px}
-.burger{display:none;width:48px;height:48px;background:#131c29;border:none;cursor:pointer;padding:12px;margin-left:auto}
-.burger span{display:block;height:3px;background:#fff;margin:5px 0}
+.burger{display:none;width:52px;height:52px;background:#131c29;border:none;cursor:pointer;padding:12px;margin-left:auto}
+.burger span{display:block;height:3px;background:#fff;margin:5px 0;transition:transform .3s ease,opacity .3s ease}
+body.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:#05070a;z-index:60;transform:translateX(-105%);transition:transform .38s ease;padding:22px}
 .drawer.open{transform:none}
 .drawer a{display:flex;align-items:center;min-height:52px;color:#fff;text-decoration:none;font-weight:700;border-bottom:1px solid #1d2a3c;padding:6px 2px}
 .hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#fff}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-shade{position:absolute;inset:0;background:rgba(3,6,10,.58)}
-.hero-in{position:relative;padding:90px 0 44px;animation:rise .5s ease}
+.hero-in{position:relative;padding:90px 0 44px;animation:d2hero .6s ease both}
 .hero-in p{font-size:1.18rem;max-width:54ch}
-section.block{padding:52px 0}
+@keyframes d2hero{from{opacity:.01;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes d2in{from{opacity:.01;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes d2pop{from{opacity:.01;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes d2tile{from{opacity:.01;transform:scale(1.03)}to{opacity:1;transform:none}}
+section.block{padding:64px 0}
 .dark2{background:#10151d}
 .sport-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .tile{position:relative;display:block;text-decoration:none;color:#fff;overflow:hidden}
@@ -35,8 +42,19 @@ section.block{padding:52px 0}
 .filterbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 22px}
 .filterbar label{font-weight:700}
 .filterbar select{min-height:48px;padding:10px 14px;font:inherit;background:#fff;color:#10151c;border:2px solid var(--blue);min-width:min(280px,100%)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.prod{display:block;background:#161e29;text-decoration:none;color:var(--ink);transition:transform .3s ease}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.tile{animation:d2tile .5s ease both}
+.tile:nth-child(2){animation-delay:.05s}
+.tile:nth-child(3){animation-delay:.1s}
+.tile:nth-child(4){animation-delay:.15s}
+.tile:nth-child(5){animation-delay:.2s}
+.tile:nth-child(6){animation-delay:.25s}
+.prod{display:block;background:#161e29;text-decoration:none;color:var(--ink);transition:transform .3s ease;animation:d2in .5s ease both}
+.prod:nth-child(2){animation-delay:.05s}
+.prod:nth-child(3){animation-delay:.1s}
+.prod:nth-child(4){animation-delay:.15s}
+.prod:nth-child(5){animation-delay:.2s}
+.prod:nth-child(6){animation-delay:.25s}
 .prod:hover{transform:translateY(-4px)}
 .prod img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .prod .p-txt{padding:14px 16px 18px}
@@ -44,11 +62,11 @@ section.block{padding:52px 0}
 .prod p{margin:0 0 8px;color:#c6d4e4}
 .prod .go{color:#7db9ec;font-weight:700}
 .prod.hide{display:none}
-.prod.pop{animation:faqin .35s ease}
+.prod.pop{animation:d2pop .35s ease both}
 .steps li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #22304a}
 .customise li{background:#161e29;color:var(--ink)}
 .two-col{display:grid;grid-template-columns:1fr;gap:28px}
-.note{color:#aebdd0}
+.wrap .note{color:#d3e0f0}
 table.sizes td,table.sizes th{border-color:#2a3a52}
 .faq{border-color:#2a3a52}
 .quote-form input,.quote-form select,.quote-form textarea{background:#fff;color:#10151c}
@@ -62,11 +80,16 @@ table.sizes td,table.sizes th{border-color:#2a3a52}
 .credit{color:#fff}
 @media(min-width:760px){
 .sport-tiles{grid-template-columns:repeat(3,1fr)}
-.grid{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
 .two-col{grid-template-columns:1fr 1fr}
 .foot-grid{grid-template-columns:1.2fr 1fr 1fr}
 }
-@media(max-width:1020px){.mainnav,.cta-head{display:none}.burger{display:block}}
+@media(max-width:1020px){.mainnav{display:none}.header .cta-head{display:none}.burger{display:block}.brand b{font-size:1.02rem;white-space:nowrap}.brand img{width:42px}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:759px){.hero-in{padding-left:18px;padding-right:18px}
+a.textlink{display:inline-flex;align-items:center;min-height:44px}
+#contact p a{display:inline-flex;align-items:center;min-height:44px}
+.foot-brand p a{display:inline-flex;align-items:center;min-height:44px}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -87,9 +110,7 @@ section{scroll-margin-top:96px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--blue);transition:transform .3s ease;flex:none}
 .faq[open ] summary::after{transform:rotate(45deg)}
-.faq[open ] .faq-body{animation:faqin .35s ease}
 .faq-body p{margin:0;padding:0 4px 18px;max-width:68ch}
-@keyframes faqin{from{transform:translateY(-8px)}to{transform:none}}
 table.sizes{border-collapse:collapse;width:100%;min-width:280px}
 table.sizes th,table.sizes td{padding:10px 14px;text-align:left;border-bottom:1px solid #c9d6e6}
 table.sizes thead th{background:var(--deep);color:#fff}
@@ -104,4 +125,3 @@ table.sizes thead th{background:var(--deep);color:#fff}
 .customise{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .customise li{padding:10px 14px;background:var(--mist);font-weight:600}
 .credit{font-weight:700}
-@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
