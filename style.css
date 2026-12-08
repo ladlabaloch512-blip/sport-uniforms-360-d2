@@ -28,10 +28,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45de
 .hero-shade{position:absolute;inset:0;background:rgba(3,6,10,.58)}
 .hero-in{position:relative;padding:90px 0 44px;animation:d2hero .6s ease both}
 .hero-in p{font-size:1.18rem;max-width:54ch}
-@keyframes d2hero{from{opacity:.01;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes d2in{from{opacity:.01;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes d2pop{from{opacity:.01;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes d2tile{from{opacity:.01;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes d2hero{from{transform:translateY(16px) scale(.985)}to{transform:none}}
+@keyframes d2in{from{transform:translateY(18px)}to{transform:none}}
+@keyframes d2pop{from{transform:translateY(-10px) scale(.97)}to{transform:none}}
+@keyframes d2tile{from{transform:scale(1.03)}to{transform:none}}
 section.block{padding:64px 0}
 .dark2{background:#10151d}
 .sport-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -86,7 +86,7 @@ table.sizes td,table.sizes th{border-color:#2a3a52}
 }
 @media(max-width:1020px){.mainnav{display:none}.header .cta-head{display:none}.burger{display:block}.brand b{font-size:1.02rem;white-space:nowrap}.brand img{width:42px}}
 @media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:759px){.hero-in{padding-left:18px;padding-right:18px}
+@media(max-width:759px){.brand{min-height:44px}.hero-in{padding-left:18px;padding-right:18px}
 a.textlink{display:inline-flex;align-items:center;min-height:44px}
 #contact p a{display:inline-flex;align-items:center;min-height:44px}
 .foot-brand p a{display:inline-flex;align-items:center;min-height:44px}}
